@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marisa P. Acosta — Legal Virtual Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EFE6;
+    --paper-deep:#ECE6D8;
+    --ink:#1C2B3A;
+    --ink-soft:#3D5164;
+    --brass:#A9814B;
+    --brass-dark:#8A6A3B;
+    --redline:#9C3B32;
+    --rule:#C9C0AC;
+    --grid-line:rgba(28,43,58,0.07);
+    --serif:'Source Serif 4', Georgia, serif;
+    --mono:'IBM Plex Mono', 'Courier New', monospace;
+    --sans:'IBM Plex Sans', Arial, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.55;
+  }
+  a{color:inherit;}
+
+  /* ===== NAV — folder tabs ===== */
+  .tabs-wrap{
+    position:sticky; top:0; z-index:50;
+    display:flex; justify-content:center;
+    background:transparent;
+    padding-top:14px;
+  }
+  .tabs{
+    display:flex; gap:2px;
+    background:var(--ink);
+    border-radius:10px 10px 0 0;
+    padding:0 4px;
+    box-shadow:0 6px 18px rgba(28,43,58,0.18);
+    max-width:92vw;
+    overflow-x:auto;
+  }
+  .tabs a{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:#EFE9DA;
+    text-decoration:none;
+    padding:12px 16px 10px;
+    white-space:nowrap;
+    border-bottom:3px solid transparent;
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .tabs a:hover, .tabs a:focus-visible{
+    color:#fff;
+    border-bottom-color:var(--brass);
+    background:rgba(255,255,255,0.05);
+    outline:none;
+  }
+
+  section{
+    max-width:900px;
+    margin:0 auto;
+    padding:64px 28px;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    padding-top:56px;
+    text-align:left;
+  }
+  .docket-line{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.12em;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+    padding:8px 0;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:6px;
+  }
+  .hero-grid{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:32px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .hero-name{
+    font-family:var(--serif);
+    font-weight:900;
+    font-size:clamp(38px, 6vw, 64px);
+    line-height:1.05;
+    margin:0 0 10px;
+    letter-spacing:-0.01em;
+  }
+  .hero-role{
+    font-family:var(--mono);
+    font-size:14px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--redline);
+    margin:0 0 22px;
+  }
+  .hero-desc{
+    max-width:56ch;
+    font-size:17px;
+    color:var(--ink-soft);
+  }
+  .monogram{
+    flex:0 0 auto;
+    width:96px; height:96px;
+    border-radius:50%;
+    border:2px solid var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:30px;
+    background:var(--paper-deep);
+    box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6px var(--ink);
+  }
+  .cta-row{
+    margin-top:30px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.05em;
+    text-decoration:none;
+    padding:12px 20px;
+    border-radius:2px;
+    display:inline-block;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 6px 14px rgba(28,43,58,0.25);}
+  .btn-ghost{
+    border:1px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{transform:translateY(-2px);}
+
+  /* stamp */
+  .stamp{
+    position:relative;
+    display:inline-block;
+    margin-top:34px;
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:0.14em;
+    color:var(--redline);
+    border:3px solid var(--redline);
+    border-radius:6px;
+    padding:8px 16px;
+    transform:rotate(-6deg) scale(0.7);
+    opacity:0;
+    animation:stampIn .5s cubic-bezier(.2,.9,.3,1.2) .5s forwards;
+  }
+  .stamp::before{
+    content:'';
+    position:absolute; inset:3px;
+    border:1px solid var(--redline);
+    border-radius:3px;
+    opacity:0.6;
+  }
+  @keyframes stampIn{
+    to{ opacity:0.85; transform:rotate(-6deg) scale(1); }
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+  }
+  h2.section-title{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(26px,3.4vw,34px);
+    margin:6px 0 30px;
+    position:relative;
+    display:inline-block;
+  }
+  h2.section-title::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-10px;
+    height:2px; width:0;
+    background:var(--brass);
+    transition:width .6s ease;
+  }
+  .reveal.in-view h2.section-title::after{ width:64px; }
+
+  /* ===== PROFILE / SUMMARY ===== */
+  .summary-card{
+    background:var(--paper-deep);
+    border-left:4px solid var(--ink);
+    padding:26px 28px;
+    font-size:17px;
+    color:var(--ink-soft);
+    position:relative;
+  }
+  .summary-card .quote-mark{
+    font-family:var(--serif);
+    font-size:54px;
+    color:var(--brass);
+    position:absolute;
+    top:-6px; left:14px;
+    line-height:1;
+    opacity:0.6;
+  }
+  .summary-card p{
+    margin:0 0 0 6px;
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .exhibit{
+    border:1px solid var(--rule);
+    background:rgba(255,255,255,0.35);
+    padding:26px 26px 22px;
+    position:relative;
+  }
+  .exhibit-tab{
+    position:absolute;
+    top:-14px; left:24px;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.1em;
+    padding:5px 10px;
+    text-transform:uppercase;
+  }
+  .exhibit h3{
+    font-family:var(--serif);
+    font-size:21px;
+    margin:14px 0 2px;
+  }
+  .exhibit .org{
+    font-family:var(--sans);
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:14.5px;
+    margin-bottom:2px;
+  }
+  .exhibit .duration{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--brass-dark);
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:16px;
+  }
+  .exhibit ul{
+    margin:0; padding-left:20px;
+  }
+  .exhibit li{
+    margin-bottom:10px;
+    color:var(--ink-soft);
+  }
+  .exhibit li::marker{ color:var(--brass); }
+
+  /* ===== SKILLS ===== */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:20px;
+  }
+  .skill-card{
+    background:var(--paper-deep);
+    border-top:3px solid var(--brass);
+    padding:20px 20px 22px;
+  }
+  .skill-card h4{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin:0 0 12px;
+    color:var(--ink);
+  }
+  .skill-card ul{
+    margin:0; padding:0; list-style:none;
+  }
+  .skill-card li{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    padding:6px 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .skill-card li:last-child{ border-bottom:none; }
+
+  /* ===== CERTIFICATIONS ===== */
+  .cert-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .cert-item{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:14px 18px;
+    background:rgba(255,255,255,0.4);
+    border:1px solid var(--rule);
+  }
+  .seal{
+    flex:0 0 auto;
+    width:42px; height:42px;
+    border-radius:50%;
+    border:2px solid var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:14px;
+    color:var(--brass-dark);
+  }
+  .cert-name{ font-weight:600; font-size:15px; }
+  .cert-year{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-left:auto;
+  }
+
+  /* ===== EDUCATION (compact) ===== */
+  .edu-line{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
+    padding:12px 0;
+    border-bottom:1px solid var(--rule);
+    font-size:15px;
+  }
+  .edu-line:last-child{ border-bottom:none; }
+  .edu-school{ font-weight:600; }
+  .edu-year{ font-family:var(--mono); font-size:12.5px; color:var(--ink-soft); }
+
+  /* ===== CONTACT ===== */
+  .contact-card{
+    background:var(--ink);
+    color:var(--paper);
+    padding:42px 34px;
+    text-align:center;
+    border-radius:2px;
+  }
+  .contact-card .eyebrow{ color:var(--brass); }
+  .contact-card h2{
+    font-family:var(--serif);
+    font-size:clamp(24px,3.4vw,32px);
+    margin:6px 0 18px;
+  }
+  .contact-links{
+    display:flex; justify-content:center; gap:16px; flex-wrap:wrap;
+    margin-top:22px;
+  }
+  .contact-links a{
+    font-family:var(--mono);
+    font-size:13px;
+    text-decoration:none;
+    border:1px solid var(--brass);
+    padding:10px 18px;
+    color:var(--paper);
+    transition:background .2s ease;
+  }
+  .contact-links a:hover{ background:rgba(169,129,75,0.25); }
+
+  footer{
+    text-align:center;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    padding:24px 0 40px;
+  }
+
+  /* reveal on scroll */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:none; }
+
+  @media (max-width:560px){
+    .hero-grid{ flex-direction:column-reverse; }
+    section{ padding:48px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="tabs-wrap">
+  <nav class="tabs">
+    <a href="#profile">Profile</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+
+<section class="hero" id="profile">
+  <div class="docket-line">
+    <span>First Judicial Region · Ilocos Sur, Philippines</span>
+    <span>Available for Remote Engagement</span>
+  </div>
+
+  <div class="hero-grid">
+    <div>
+      <p class="hero-role">Legal Virtual Assistant</p>
+      <h1 class="hero-name">Marisa P.<br>Acosta</h1>
+      <p class="hero-desc">Detail-oriented legal support professional with hands-on experience in court operations, legal document preparation, and digital record indexing — built on real work inside a Municipal Circuit Trial Court office, not a course certificate.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:marisa.acosta2120@gmail.com">Email Me</a>
+        <a class="btn btn-ghost" href="#experience">View Experience</a>
+      </div>
+      <div class="stamp">Filed &amp; Verified</div>
+    </div>
+    <div class="monogram" aria-hidden="true">MA</div>
+  </div>
+</section>
+
+<section class="reveal" id="experience">
+  <p class="eyebrow">Exhibit A</p>
+  <h2 class="section-title">Work Experience</h2>
+
+  <div class="exhibit">
+    <span class="exhibit-tab">2024 – Present</span>
+    <h3>Personal &amp; Technical Assistant</h3>
+    <p class="org">Office of the Process Server — 11th Municipal Circuit Trial Court, Sta. Cruz–Sta. Lucia, Ilocos Sur (First Judicial Region)</p>
+    <p class="duration">Private / Family Operations</p>
+    <ul>
+      <li>Modernized daily administrative operations by entering, organizing, and maintaining digital logs for official court records.</li>
+      <li>Formatted and prepared legal service documentation and routine correspondence using MS Office and digital software.</li>
+      <li>Handled computer-based file management, indexing, and digital tracking to ensure efficient record retrieval.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="reveal" id="skills">
+  <p class="eyebrow">Exhibit B</p>
+  <h2 class="section-title">Skills</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h4>Legal Support</h4>
+      <ul>
+        <li>Legal document formatting</li>
+        <li>Case file indexing</li>
+        <li>Court record logging</li>
+        <li>Confidential data handling</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h4>Technical</h4>
+      <ul>
+        <li>MS Office (Word, Excel)</li>
+        <li>Digital file management</li>
+        <li>Data entry</li>
+      </ul>
+    </div>
+    <div class="skill-card">
+      <h4>Soft Skills</h4>
+      <ul>
+        <li>Attention to detail</li>
+        <li>Time management</li>
+        <li>Professional communication</li>
+        <li>Problem-solving</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="certifications">
+  <p class="eyebrow">Exhibit C</p>
+  <h2 class="section-title">Certifications &amp; Education</h2>
+
+  <div class="cert-list">
+    <div class="cert-item">
+      <div class="seal">✓</div>
+      <div class="cert-name">Building Technology and Building Utilities</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item">
+      <div class="seal">✓</div>
+      <div class="cert-name">Computer Aided Design</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-item">
+      <div class="seal">✓</div>
+      <div class="cert-name">Drafting Technology</div>
+      <div class="cert-year">2022</div>
+    </div>
+  </div>
+
+  <div style="margin-top:30px;">
+    <div class="edu-line">
+      <span class="edu-school">Bachelor of Science in Architecture — Saint Louis College, San Fernando City, La Union</span>
+      <span class="edu-year">Expected 2027</span>
+    </div>
+    <div class="edu-line">
+      <span class="edu-school">Senior High School — Santa Lucia Catholic School</span>
+      <span class="edu-year">Graduated 2020</span>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="contact">
+  <div class="contact-card">
+    <p class="eyebrow">Notice of Availability</p>
+    <h2>Let's work together</h2>
+    <p style="max-width:48ch; margin:0 auto; color:#D8D2C2; font-size:15px;">Open to remote administrative and legal support work for law firms and legal professionals.</p>
+    <div class="contact-links">
+      <a href="mailto:marisa.acosta2120@gmail.com">marisa.acosta2120@gmail.com</a>
+      <a href="tel:+639945464158">+63 994 546 4158</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Marisa P. Acosta — Ilocos Sur, Philippines</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in-view'); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
